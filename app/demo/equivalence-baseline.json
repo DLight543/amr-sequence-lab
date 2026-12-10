@@ -1,0 +1,225 @@
+{
+  "synthetic-single": {
+    "input_sha256": "19608e341c1c70d92504d715fba8b219cf7f8950dc18f66d28f27b3622ff08b6",
+    "feature_indices": [
+      22,
+      443,
+      864,
+      1285,
+      1706,
+      2127,
+      2548,
+      2969,
+      3390,
+      3811,
+      4232,
+      4653,
+      5074,
+      5495,
+      5916,
+      6337,
+      6758,
+      7179,
+      7580,
+      7601
+    ],
+    "feature_values": [
+      0.04938271641731262,
+      0.04938271641731262,
+      0.04938271641731262,
+      0.04938271641731262,
+      0.04938271641731262,
+      0.04938271641731262,
+      0.04938271641731262,
+      0.03703703731298447,
+      0.03703703731298447,
+      0.04938271641731262,
+      0.04938271641731262,
+      0.04938271641731262,
+      0.04938271641731262,
+      0.04938271641731262,
+      0.04938271641731262,
+      0.04938271641731262,
+      0.04938271641731262,
+      0.04938271641731262,
+      0.03703703731298447,
+      0.03703703731298447
+    ],
+    "window_counts": [
+      81,
+      79,
+      76,
+      3
+    ],
+    "predictions": {
+      "multiclass_xgboost_selected": {
+        "status": "non-ARG",
+        "category": null,
+        "arg_score": 0.02499339182395488,
+        "scores": {
+          "LSAP-like": 0.002533598570153117,
+          "aminoglycoside": 0.004042802844196558,
+          "bacitracin": 0.000307029637042433,
+          "beta_lactam": 0.0035282387398183346,
+          "fosfomycin": 0.00030114626861177385,
+          "glycopeptide": 0.0016791257075965405,
+          "multidrug": 0.00847048219293356,
+          "non_ARG": 0.975006639957428,
+          "others": 0.0021573244594037533,
+          "peptide": 0.0003192198055330664,
+          "phenicol": 0.0003900373703800142,
+          "quinolone": 0.00031052023405209184,
+          "rifamycin": 0.00029927698778919876,
+          "sulfonamide": 0.0002978098636958748,
+          "tetracycline": 0.0003567791427485645
+        },
+        "threshold": 0.16
+      },
+      "binary_xgboost_selected": {
+        "status": "non-ARG",
+        "category": null,
+        "arg_score": 0.09102838486433029,
+        "scores": {
+          "non_ARG": 0.9089716076850891,
+          "ARG": 0.09102838486433029
+        },
+        "threshold": 0.28
+      }
+    }
+  },
+  "plain-acd-x": {
+    "input_sha256": "63f5f5b61b4f2c0ff3b55eaf2bb96796db46bfab151b40ce52b7d7284d2cd0f3",
+    "feature_indices": [
+      22,
+      1285
+    ],
+    "feature_values": [
+      0.1428571492433548,
+      0.1428571492433548
+    ],
+    "window_counts": [
+      7,
+      5,
+      2,
+      3
+    ],
+    "predictions": {
+      "multiclass_xgboost_selected": {
+        "status": "non-ARG",
+        "category": null,
+        "arg_score": 0.02095911861397326,
+        "scores": {
+          "LSAP-like": 0.002152374479919672,
+          "aminoglycoside": 0.003434492275118828,
+          "bacitracin": 0.0002608316426631063,
+          "beta_lactam": 0.0029973548371344805,
+          "fosfomycin": 0.0002558335545472801,
+          "glycopeptide": 0.0011528853792697191,
+          "multidrug": 0.007195953745394945,
+          "non_ARG": 0.9790408611297607,
+          "others": 0.001832718146033585,
+          "peptide": 0.00027118760044686496,
+          "phenicol": 0.00033134958357550204,
+          "quinolone": 0.0002637970319483429,
+          "rifamycin": 0.00025424553314223886,
+          "sulfonamide": 0.00025299916160292923,
+          "tetracycline": 0.00030309564317576587
+        },
+        "threshold": 0.16
+      },
+      "binary_xgboost_selected": {
+        "status": "non-ARG",
+        "category": null,
+        "arg_score": 0.09589547663927078,
+        "scores": {
+          "non_ARG": 0.9041045308113098,
+          "ARG": 0.09589547663927078
+        },
+        "threshold": 0.28
+      }
+    }
+  },
+  "short-repeated": {
+    "input_sha256": "a48dbaf433b002542e7626597d4173c164d7d73718b1ca3c19b796cfb1817991",
+    "feature_indices": [
+      22,
+      440,
+      801
+    ],
+    "feature_values": [
+      0.3333333432674408,
+      0.2222222238779068,
+      0.2222222238779068
+    ],
+    "window_counts": [
+      9,
+      7,
+      7,
+      0
+    ],
+    "predictions": {
+      "multiclass_xgboost_selected": {
+        "status": "non-ARG",
+        "category": null,
+        "arg_score": 0.02095911861397326,
+        "scores": {
+          "LSAP-like": 0.002152374479919672,
+          "aminoglycoside": 0.003434492275118828,
+          "bacitracin": 0.0002608316426631063,
+          "beta_lactam": 0.0029973548371344805,
+          "fosfomycin": 0.0002558335545472801,
+          "glycopeptide": 0.0011528853792697191,
+          "multidrug": 0.007195953745394945,
+          "non_ARG": 0.9790408611297607,
+          "others": 0.001832718146033585,
+          "peptide": 0.00027118760044686496,
+          "phenicol": 0.00033134958357550204,
+          "quinolone": 0.0002637970319483429,
+          "rifamycin": 0.00025424553314223886,
+          "sulfonamide": 0.00025299916160292923,
+          "tetracycline": 0.00030309564317576587
+        },
+        "threshold": 0.16
+      },
+      "binary_xgboost_selected": {
+        "status": "non-ARG",
+        "category": null,
+        "arg_score": 0.09589547663927078,
+        "scores": {
+          "non_ARG": 0.9041045308113098,
+          "ARG": 0.09589547663927078
+        },
+        "threshold": 0.28
+      }
+    }
+  },
+  "batch": [
+    {
+      "sequence_id": "synthetic_alpha",
+      "length": 81,
+      "status": "non-ARG",
+      "category": "",
+      "arg_score": 0.02499339182395488,
+      "input_quality": "Nonstandard residues X preserved; 3 windows skipped.",
+      "processing_status": "Scored"
+    },
+    {
+      "sequence_id": "synthetic_beta",
+      "length": 40,
+      "status": "non-ARG",
+      "category": "",
+      "arg_score": 0.02499339182395488,
+      "input_quality": "",
+      "processing_status": "Scored"
+    },
+    {
+      "sequence_id": "synthetic_short",
+      "length": null,
+      "status": "",
+      "category": "",
+      "arg_score": null,
+      "input_quality": "At least three residues are required to form a 3-mer window.",
+      "processing_status": "Rejected"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+.venv/
+.venv-*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.cache/
+.tmp/
+*.log
+.env
+.env.*
+.streamlit/secrets.toml
+data/
+results/
+*.npz
+*.zip
+*.pdf
+*.docx
+*.joblib
+!models/phase05/xgboost.joblib
+!models/phase06/xgboost.joblib
+# Optional research fixture retained only for local review pending upstream rights review.
+/app/demo/training-arg.fasta
+/app/demo/training-provenance.json

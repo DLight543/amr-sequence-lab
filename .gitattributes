@@ -1,0 +1,7 @@
+# These runtime inputs are verified byte for byte by the application.
+docs/evidence/phase04/vocabulary.csv -text whitespace=cr-at-eol
+docs/evidence/phase07c/locked-protocol.json -text
+src/*.py -text
+models/**/*.joblib binary
+app/research_snapshot.json -text
+app/demo/*.fasta -text

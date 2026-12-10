@@ -1,0 +1,890 @@
+{
+  "access_control": {
+    "approval_digest_argument": "--approved-protocol-sha256",
+    "authorization_flag": "--authorize-test-access",
+    "compute": "CPU; no more than two workers, with resource guard",
+    "preparation_runner_opens_test": false,
+    "start_log": "append UTC ISO-8601 and digest before first actual test file access"
+  },
+  "archived_model_package_versions": {
+    "joblib": "1.5.1",
+    "numpy": "2.2.6",
+    "python": "3.12.3",
+    "scikit-learn": "1.6.1",
+    "scipy": "1.15.3",
+    "threadpoolctl": "3.8.0",
+    "xgboost-cpu": "3.0.2"
+  },
+  "archives": {
+    "02": {
+      "bytes": 915893,
+      "path": "docs/packages/phase02-report.zip",
+      "sha256": "15c5fc2948746466a399ce59657495235757020adc1eacfd0009989527a5eb72"
+    },
+    "04": {
+      "bytes": 1009217,
+      "path": "docs/packages/phase04-report.zip",
+      "sha256": "1046340e27190ea0d9339d2dc2368978b75c96369e769e252490ec29fec5fd78"
+    },
+    "05": {
+      "bytes": 1875521,
+      "path": "docs/packages/phase05-report.zip",
+      "sha256": "a89c54604ce3ba71ef115982f5041934a732d6ff93e1b266e681ae82ddefa16b"
+    },
+    "06": {
+      "bytes": 3534632,
+      "path": "docs/packages/phase06-report.zip",
+      "sha256": "5ed31786251039324c4ca342dca3341e8856892eade90e7a40012973e94bd8f7"
+    },
+    "07a": {
+      "bytes": 1991298,
+      "path": "docs/packages/phase07a-report.zip",
+      "sha256": "0bde4a1bcd4cbe1c85d56ca50ada64dd38161b2af135bb77848f953f725b4d50"
+    },
+    "07b": {
+      "bytes": 3401741,
+      "path": "docs/packages/phase07b-report.zip",
+      "sha256": "f5f6d51e7af12bea4bc323a821464af186c4bbc2aa4fea905fc64245d17a2f83"
+    }
+  },
+  "bootstrap": {
+    "binary_missing_actual_class": "exclude from binary and collapsed intervals",
+    "generator": "numpy.random.Generator(numpy.random.PCG64(42))",
+    "group_order": "lexical SHA-256",
+    "interpretation": "conditional on grouping and class presence; descriptive, no multiplicity correction or superiority claims",
+    "interval_metrics": [
+      "macro_f1",
+      "mcc"
+    ],
+    "minimum_valid_replicates": 2,
+    "multiclass_missing_actual_class": "exclude when any of the 15 classes is missing",
+    "paired_differences_lhs_minus_rhs": [
+      [
+        "binary",
+        "binary_xgboost_selected",
+        "binary_xgboost_fixed"
+      ],
+      [
+        "binary",
+        "binary_xgboost_selected",
+        "binary_forest_selected"
+      ],
+      [
+        "multiclass",
+        "multiclass_xgboost_selected",
+        "multiclass_xgboost_argmax"
+      ],
+      [
+        "multiclass",
+        "multiclass_xgboost_selected",
+        "multiclass_xgboost_fixed"
+      ],
+      [
+        "multiclass",
+        "multiclass_xgboost_selected",
+        "multiclass_dedup_selected"
+      ],
+      [
+        "collapsed_binary",
+        "multiclass_xgboost_selected",
+        "binary_xgboost_selected"
+      ]
+    ],
+    "paired_draws": "same draws across all models and statistics",
+    "point_interval_configurations": [
+      "binary_xgboost_selected",
+      "multiclass_xgboost_selected"
+    ],
+    "quantile_method": "linear",
+    "quantiles": [
+      0.025,
+      0.975
+    ],
+    "replacement_for_exclusions": false,
+    "replicates": 2000,
+    "report_valid_and_excluded_counts": true,
+    "sampling": "G uniform group numbers with replacement using integers(0, G, size=G); retain all rows in each draw",
+    "seed": 42,
+    "unit": "exact sequence SHA-256, verified against released FASTA"
+  },
+  "comparison": {
+    "paired_errors": "report corrections, regressions and net errors on identical test rows",
+    "secondary_descriptive_only": true,
+    "use_test_to_replace_primary": false,
+    "validation_vs_test": "descriptive independent partition point estimates"
+  },
+  "configurations": [
+    {
+      "decision": "binary_threshold",
+      "id": "binary_dummy_fixed",
+      "model": "05/dummy",
+      "policy_source": "phase05/dummy-results.json",
+      "role": "fixed_baseline",
+      "stage2": null,
+      "task": "binary",
+      "threshold": 0.5
+    },
+    {
+      "decision": "binary_threshold",
+      "id": "binary_length_fixed",
+      "model": "05/length",
+      "policy_source": "phase05/length-results.json",
+      "role": "fixed_baseline",
+      "stage2": null,
+      "task": "binary",
+      "threshold": 0.5
+    },
+    {
+      "decision": "binary_threshold",
+      "id": "binary_logistic_fixed",
+      "model": "05/logistic",
+      "policy_source": "phase05/logistic-results.json",
+      "role": "fixed_baseline",
+      "stage2": null,
+      "task": "binary",
+      "threshold": 0.5
+    },
+    {
+      "decision": "binary_threshold",
+      "id": "binary_logistic_selected",
+      "model": "05/logistic",
+      "policy_source": "phase07a/binary-selected-comparison.csv",
+      "role": "secondary",
+      "stage2": null,
+      "task": "binary",
+      "threshold": 0.48
+    },
+    {
+      "decision": "binary_threshold",
+      "id": "binary_forest_fixed",
+      "model": "05/forest",
+      "policy_source": "phase05/forest-results.json",
+      "role": "fixed_baseline",
+      "stage2": null,
+      "task": "binary",
+      "threshold": 0.5
+    },
+    {
+      "decision": "binary_threshold",
+      "id": "binary_forest_selected",
+      "model": "05/forest",
+      "policy_source": "phase07a/binary-selected-comparison.csv",
+      "role": "secondary",
+      "stage2": null,
+      "task": "binary",
+      "threshold": 0.29
+    },
+    {
+      "decision": "binary_threshold",
+      "id": "binary_xgboost_fixed",
+      "model": "05/xgboost",
+      "policy_source": "phase05/xgboost-results.json",
+      "role": "fixed_baseline",
+      "stage2": null,
+      "task": "binary",
+      "threshold": 0.5
+    },
+    {
+      "decision": "binary_threshold",
+      "id": "binary_xgboost_selected",
+      "model": "05/xgboost",
+      "policy_source": "phase07a/binary-selected-comparison.csv",
+      "role": "primary",
+      "stage2": null,
+      "task": "binary",
+      "threshold": 0.28
+    },
+    {
+      "decision": "argmax",
+      "id": "multiclass_dummy_argmax",
+      "model": "06/dummy",
+      "policy_source": "phase06/dummy-results.json",
+      "role": "fixed_baseline",
+      "stage2": null,
+      "task": "multiclass",
+      "threshold": null
+    },
+    {
+      "decision": "argmax",
+      "id": "multiclass_logistic_argmax",
+      "model": "06/logistic",
+      "policy_source": "phase06/logistic-results.json",
+      "role": "fixed_baseline",
+      "stage2": null,
+      "task": "multiclass",
+      "threshold": null
+    },
+    {
+      "decision": "aggregate_threshold",
+      "id": "multiclass_logistic_selected",
+      "model": "06/logistic",
+      "policy_source": "phase07a/multiclass-policy-comparison.csv",
+      "role": "secondary",
+      "stage2": null,
+      "task": "multiclass",
+      "threshold": 0.54
+    },
+    {
+      "decision": "argmax",
+      "id": "multiclass_forest_argmax",
+      "model": "06/forest",
+      "policy_source": "phase06/forest-results.json",
+      "role": "fixed_baseline",
+      "stage2": null,
+      "task": "multiclass",
+      "threshold": null
+    },
+    {
+      "decision": "aggregate_threshold",
+      "id": "multiclass_forest_selected",
+      "model": "06/forest",
+      "policy_source": "phase07a/multiclass-policy-comparison.csv",
+      "role": "secondary",
+      "stage2": null,
+      "task": "multiclass",
+      "threshold": 0.27
+    },
+    {
+      "decision": "argmax",
+      "id": "multiclass_xgboost_argmax",
+      "model": "06/xgboost",
+      "policy_source": "phase06/xgboost-results.json",
+      "role": "fixed_baseline",
+      "stage2": null,
+      "task": "multiclass",
+      "threshold": null
+    },
+    {
+      "decision": "aggregate_threshold",
+      "id": "multiclass_xgboost_fixed",
+      "model": "06/xgboost",
+      "policy_source": "phase07a/multiclass-policy-comparison.csv",
+      "role": "fixed_baseline",
+      "stage2": null,
+      "task": "multiclass",
+      "threshold": 0.5
+    },
+    {
+      "decision": "aggregate_threshold",
+      "id": "multiclass_xgboost_selected",
+      "model": "06/xgboost",
+      "policy_source": "phase07a/multiclass-policy-comparison.csv",
+      "role": "primary",
+      "stage2": null,
+      "task": "multiclass",
+      "threshold": 0.16
+    },
+    {
+      "decision": "aggregate_threshold",
+      "id": "multiclass_weighted_selected",
+      "model": "07b/weighted",
+      "policy_source": "phase07b/policy-metrics.csv",
+      "role": "secondary",
+      "stage2": null,
+      "task": "multiclass",
+      "threshold": 0.49
+    },
+    {
+      "decision": "aggregate_threshold",
+      "id": "multiclass_dedup_selected",
+      "model": "07b/dedup",
+      "policy_source": "phase07b/policy-metrics.csv",
+      "role": "secondary",
+      "stage2": null,
+      "task": "multiclass",
+      "threshold": 0.14
+    },
+    {
+      "decision": "hierarchical_gate",
+      "id": "hierarchical_forest_selected",
+      "model": "05/forest",
+      "policy_source": "phase07b/policy-metrics.csv",
+      "role": "secondary_sensitivity",
+      "stage2": "07b/subtype",
+      "task": "multiclass",
+      "threshold": 0.25
+    },
+    {
+      "decision": "hierarchical_gate",
+      "id": "hierarchical_xgboost_selected",
+      "model": "05/xgboost",
+      "policy_source": "phase07b/policy-metrics.csv",
+      "role": "secondary_sensitivity",
+      "stage2": "07b/subtype",
+      "task": "multiclass",
+      "threshold": 0.21
+    }
+  ],
+  "decision_rules": {
+    "aggregate_threshold": "float64 sum of all ARG scores; verify 1 - P(non_ARG); clip endpoint overshoot; choose highest ARG score on gate pass",
+    "allow_refit": false,
+    "argmax_tie": "lowest persisted class index",
+    "hierarchical_gate": "binary score gate, highest conditional ARG score on pass; joint [1-p, p*q_i] in persisted order",
+    "reuse_fitted_models": true,
+    "score_sum_atol": 2e-06,
+    "threshold_comparison": "strict greater than, threshold ties are non_ARG"
+  },
+  "feature": {
+    "alphabet": "ACDEFGHIKLMNPQRSTVWY",
+    "dtype": "float32",
+    "format": "csr",
+    "inventory_reference": "docs/evidence/phase04/artifact-inventory.json",
+    "k": 3,
+    "normalization": "valid overlapping counts divided by full original protein length",
+    "vocabulary": {
+      "bytes": 78913,
+      "path": "docs/evidence/phase04/vocabulary.csv",
+      "sha256": "69f1f55993eaa42c70186482a6b5106b2058face9ad4d6175f6d4a1a53040827"
+    }
+  },
+  "future_test_inputs_metadata_only": {
+    "canonical_join_field": "Ids",
+    "canonical_order": "original test FASTA order",
+    "processed": [
+      {
+        "bytes": 2415611,
+        "path": "data/processed/phase04/test/features.npz",
+        "sha256": "a2080f5173ecd2791ab71329a7a73ac1acaed1da14b7f242f86a786fafabc146"
+      },
+      {
+        "bytes": 573057,
+        "path": "data/processed/phase04/test/rows.csv",
+        "sha256": "159d40df2fba66bd3817b6650d697d09ba39d8d2a303a39a9dded14139e4a374"
+      }
+    ],
+    "raw": [
+      {
+        "md5": "7bf7d96ea7b4e006c1b097db0c0bca8c",
+        "name": "DB_test.faa.gz",
+        "path": "data/raw/DB_test.faa.gz",
+        "size": 692490,
+        "url": "https://zenodo.org/api/records/21158798/files/DB_test.faa.gz/content"
+      },
+      {
+        "md5": "ae6fec05b22b195cf9bac4e28c5bccae",
+        "name": "DB_test.tsv",
+        "path": "data/raw/DB_test.tsv",
+        "size": 323438,
+        "url": "https://zenodo.org/api/records/21158798/files/DB_test.tsv/content"
+      }
+    ],
+    "raw_release_doi": "10.5281/zenodo.21158798",
+    "shape": [
+      5404,
+      8000
+    ]
+  },
+  "labels": {
+    "binary": {
+      "0": "non_ARG",
+      "1": "ARG"
+    },
+    "multiclass": [
+      "LSAP-like",
+      "aminoglycoside",
+      "bacitracin",
+      "beta_lactam",
+      "fosfomycin",
+      "glycopeptide",
+      "multidrug",
+      "non_ARG",
+      "others",
+      "peptide",
+      "phenicol",
+      "quinolone",
+      "rifamycin",
+      "sulfonamide",
+      "tetracycline"
+    ],
+    "non_arg_index": 7,
+    "positive": 1
+  },
+  "metadata_sources": {
+    "docs/evidence/phase02/source-manifest.json": {
+      "archive": "docs/packages/phase02-report.zip",
+      "bytes": 1369,
+      "path": "docs/evidence/phase02/source-manifest.json",
+      "sha256": "6d73fbc02763f68b957b8582adea9417f4cdc120a487da21bcda6777cd5fafe4"
+    },
+    "docs/evidence/phase04/artifact-inventory.json": {
+      "archive": "docs/packages/phase04-report.zip",
+      "bytes": 1247,
+      "path": "docs/evidence/phase04/artifact-inventory.json",
+      "sha256": "98bfdd032015abaf694808b6edce1c33a3949123d1559c9bbbaa5e6726ed6e42"
+    },
+    "docs/evidence/phase05/artifact-inventory.json": {
+      "archive": "docs/packages/phase05-report.zip",
+      "bytes": 1773,
+      "path": "docs/evidence/phase05/artifact-inventory.json",
+      "sha256": "cd7af1a1e8eb60422a1cb88e8b6c4905b5b6fab0584c480dfdb579a52b6304e0"
+    },
+    "docs/evidence/phase05/dummy-results.json": {
+      "archive": "docs/packages/phase05-report.zip",
+      "bytes": 2325,
+      "path": "docs/evidence/phase05/dummy-results.json",
+      "sha256": "e0514b72f31c6ca67c34886dac45e4944f90b85c891678b22da70549c05302bc"
+    },
+    "docs/evidence/phase05/forest-results.json": {
+      "archive": "docs/packages/phase05-report.zip",
+      "bytes": 2644,
+      "path": "docs/evidence/phase05/forest-results.json",
+      "sha256": "57dcee992e0f9a642b9ff8539c0f72f2ba1a116737f63f72bb890f9cf1dc62f5"
+    },
+    "docs/evidence/phase05/length-results.json": {
+      "archive": "docs/packages/phase05-report.zip",
+      "bytes": 2753,
+      "path": "docs/evidence/phase05/length-results.json",
+      "sha256": "6bd67e5d940567ced060f7f5199632a1b6e15a3f2b01c842de57bd92d66de60f"
+    },
+    "docs/evidence/phase05/logistic-results.json": {
+      "archive": "docs/packages/phase05-report.zip",
+      "bytes": 2744,
+      "path": "docs/evidence/phase05/logistic-results.json",
+      "sha256": "8f16ece2d02d003b8979b09a9e9114b1dce89ea6c14fdb9df7311b3d3af59734"
+    },
+    "docs/evidence/phase05/xgboost-results.json": {
+      "archive": "docs/packages/phase05-report.zip",
+      "bytes": 2801,
+      "path": "docs/evidence/phase05/xgboost-results.json",
+      "sha256": "d61819277dff593ca344cea2361eb8106d5609bf1da47671d31f9728da90868e"
+    },
+    "docs/evidence/phase06/artifact-inventory.json": {
+      "archive": "docs/packages/phase06-report.zip",
+      "bytes": 2181,
+      "path": "docs/evidence/phase06/artifact-inventory.json",
+      "sha256": "5ecdd67281d207c7b0dc0cf29c179a53eba5a435e9e34d8e3541384f740a0b8b"
+    },
+    "docs/evidence/phase06/dummy-results.json": {
+      "archive": "docs/packages/phase06-report.zip",
+      "bytes": 21796,
+      "path": "docs/evidence/phase06/dummy-results.json",
+      "sha256": "9c1a0d72ce8659f3d218497c9bae457216a45e9832997f2845ef9a345eefac80"
+    },
+    "docs/evidence/phase06/forest-results.json": {
+      "archive": "docs/packages/phase06-report.zip",
+      "bytes": 23159,
+      "path": "docs/evidence/phase06/forest-results.json",
+      "sha256": "b6a15b5cdef8c5039b687cc513c79ffce3ef698da3fd440662dc67ac9b9458b4"
+    },
+    "docs/evidence/phase06/label-mapping.json": {
+      "archive": "docs/packages/phase06-report.zip",
+      "bytes": 376,
+      "path": "docs/evidence/phase06/label-mapping.json",
+      "sha256": "2a6567a5ad520e22dc39983e1d9e76debfddd3c8df2afd738ccb5e8a74d2185c"
+    },
+    "docs/evidence/phase06/logistic-results.json": {
+      "archive": "docs/packages/phase06-report.zip",
+      "bytes": 22670,
+      "path": "docs/evidence/phase06/logistic-results.json",
+      "sha256": "c94f4e124817c2d200b9c1f86e840e05e60b52597d9379ed648af8f45dcaf01a"
+    },
+    "docs/evidence/phase06/xgboost-results.json": {
+      "archive": "docs/packages/phase06-report.zip",
+      "bytes": 23316,
+      "path": "docs/evidence/phase06/xgboost-results.json",
+      "sha256": "30871594f1752cdc467a2852f11bc261b7d689a44b8961c212fb42b7d8098eac"
+    },
+    "docs/evidence/phase07a/binary-selected-comparison.csv": {
+      "archive": "docs/packages/phase07a-report.zip",
+      "bytes": 1556,
+      "path": "docs/evidence/phase07a/binary-selected-comparison.csv",
+      "sha256": "ead3588d9bf4080f606bed4be9c23b424b382d5c3da4924b2357943294c92e09"
+    },
+    "docs/evidence/phase07a/decision-confusion-matrices.json": {
+      "archive": "docs/packages/phase07a-report.zip",
+      "bytes": 32346,
+      "path": "docs/evidence/phase07a/decision-confusion-matrices.json",
+      "sha256": "9ef5b064fcf9c92fc5a3c8c437e6b921e52830bb6f65217dfc0678201a8b1504"
+    },
+    "docs/evidence/phase07a/error-transitions.csv": {
+      "archive": "docs/packages/phase07a-report.zip",
+      "bytes": 1294,
+      "path": "docs/evidence/phase07a/error-transitions.csv",
+      "sha256": "347377295a332644b5bd2887cbb91247a152237048a35d61c33d04e6827b914c"
+    },
+    "docs/evidence/phase07a/multiclass-policy-comparison.csv": {
+      "archive": "docs/packages/phase07a-report.zip",
+      "bytes": 4118,
+      "path": "docs/evidence/phase07a/multiclass-policy-comparison.csv",
+      "sha256": "f388342fa430173bbafe08c02143e39c95067bf4290676bb41e41db0beed27fc"
+    },
+    "docs/evidence/phase07b/artifact-inventory.json": {
+      "archive": "docs/packages/phase07b-report.zip",
+      "bytes": 2270,
+      "path": "docs/evidence/phase07b/artifact-inventory.json",
+      "sha256": "7787c11ac3e715ee622f1ffaf22af03681f0f65d5ac7842a91256137e9536b2b"
+    },
+    "docs/evidence/phase07b/dedup-fit.json": {
+      "archive": "docs/packages/phase07b-report.zip",
+      "bytes": 5118,
+      "path": "docs/evidence/phase07b/dedup-fit.json",
+      "sha256": "fee0025f43bc7601b63bfb6418c94f3fce04fa028ede049e14ea27b37f919c3c"
+    },
+    "docs/evidence/phase07b/policy-metrics.csv": {
+      "archive": "docs/packages/phase07b-report.zip",
+      "bytes": 6118,
+      "path": "docs/evidence/phase07b/policy-metrics.csv",
+      "sha256": "452db1763c9e49874a4db132673155cabc5cbaad59c5163260cc5761957055af"
+    },
+    "docs/evidence/phase07b/recommendation.json": {
+      "archive": "docs/packages/phase07b-report.zip",
+      "bytes": 3125,
+      "path": "docs/evidence/phase07b/recommendation.json",
+      "sha256": "b8ae26bf46d72765ed21ecd9a6c71e8405cf0add1ff52dfbbf9ad532e3409d83"
+    },
+    "docs/evidence/phase07b/subtype-fit.json": {
+      "archive": "docs/packages/phase07b-report.zip",
+      "bytes": 4912,
+      "path": "docs/evidence/phase07b/subtype-fit.json",
+      "sha256": "2e5763828ad4eca07d3b7e8e45cc86cfbbaa4a644defb0fc214e580d287d9d4e"
+    },
+    "docs/evidence/phase07b/verified-prerequisites.json": {
+      "archive": "docs/packages/phase07b-report.zip",
+      "bytes": 10674,
+      "path": "docs/evidence/phase07b/verified-prerequisites.json",
+      "sha256": "96d9bb1f6bd029a48d11da305f7f106fd525f2bcf91380c8e9e1f9b457d343f9"
+    },
+    "docs/evidence/phase07b/weighted-fit.json": {
+      "archive": "docs/packages/phase07b-report.zip",
+      "bytes": 4982,
+      "path": "docs/evidence/phase07b/weighted-fit.json",
+      "sha256": "614b58644a14a75ae30425ac359af38abe40ad9403ad54a950f0b965b067a12e"
+    }
+  },
+  "methodology": {
+    "bytes": 13721,
+    "path": "docs/PHASE_07C_METHODOLOGY.md",
+    "sha256": "ccdbc36ef21f4d9f32b7d0dfb6c4887f49ae44acbb0f926be06602fcf0bc39c1"
+  },
+  "metrics": {
+    "accuracy": "correct / total",
+    "average_precision": "non-interpolated AP from unthresholded scores",
+    "balanced_accuracy": "mean fixed-class recall",
+    "binary_and_collapsed": [
+      "accuracy",
+      "balanced_accuracy",
+      "precision",
+      "recall",
+      "specificity",
+      "f1",
+      "macro_f1",
+      "mcc",
+      "roc_auc",
+      "average_precision",
+      "brier",
+      "confusion_count"
+    ],
+    "binary_brier": "mean of (p_ARG - y_ARG)^2",
+    "confusion": "true rows, predicted columns, use persisted order; normalize by true-class row count",
+    "definitions_reference": "docs/PHASE_07C_METHODOLOGY.md#3-metrics-and-model-comparisons",
+    "f1": "2 TP / (2 TP + FP + FN)",
+    "log_loss": "negative mean natural log of true-class score clipped to float64 epsilon",
+    "macro_f1": "mean of fixed class F1 scores",
+    "macro_ovr": "arithmetic mean of all 15 per-class values",
+    "macro_precision_recall": "unweighted mean of fixed class scores",
+    "mcc": "Matthews coefficient from fixed-order confusion matrix",
+    "multiclass": [
+      "accuracy",
+      "balanced_accuracy",
+      "macro_precision",
+      "macro_recall",
+      "macro_f1",
+      "weighted_f1",
+      "mcc",
+      "macro_ovr_roc_auc",
+      "macro_ovr_average_precision",
+      "log_loss",
+      "multiclass_brier",
+      "per_class_precision",
+      "per_class_recall",
+      "per_class_f1",
+      "per_class_support",
+      "confusion_count",
+      "confusion_row_normalized"
+    ],
+    "multiclass_brier": "mean over rows of sum of squared probability minus one-hot label; no division by class count",
+    "precision": "TP / (TP + FP)",
+    "primary_metric": "macro_f1",
+    "recall": "TP / (TP + FN)",
+    "roc_auc": "AUC from unthresholded ARG scores or each unthresholded OvR probability column",
+    "secondary_metric": "mcc",
+    "specificity": "TN / (TN + FP)",
+    "undefined": {
+      "binary_ap": "null without true ARG",
+      "binary_balanced_accuracy_and_auc": "null unless both true labels are present",
+      "binary_specificity": "null without true non_ARG",
+      "empty_normalized_confusion_rows": "zeros",
+      "hard_class_precision_recall_f1_and_mcc": "zero for zero denominator",
+      "multiclass_macro_ovr_auc_and_ap": "null if any class lacks positive or negative observations"
+    },
+    "weighted_f1": "support-weighted mean of class F1 scores"
+  },
+  "models": {
+    "05/dummy": {
+      "archived_model_record": "docs/evidence/phase05/dummy-results.json",
+      "artifact": {
+        "bytes": 390,
+        "path": "models/phase05/dummy.joblib",
+        "sha256": "87ca3afc06b5f0e12a1b88b3304535fc0fae1bbe4c78ec058bcf8622872f696c"
+      },
+      "features": "constant_ignored_input",
+      "ordered_probability_labels": [
+        "non_ARG",
+        "ARG"
+      ]
+    },
+    "05/forest": {
+      "archived_model_record": "docs/evidence/phase05/forest-results.json",
+      "artifact": {
+        "bytes": 3189334,
+        "path": "models/phase05/forest.joblib",
+        "sha256": "fd404018838044101f6f8f5ac028edfbb9a7443ca5079e40e5c7d71b422b2681"
+      },
+      "features": "sparse_3mer",
+      "ordered_probability_labels": [
+        "non_ARG",
+        "ARG"
+      ]
+    },
+    "05/length": {
+      "archived_model_record": "docs/evidence/phase05/length-results.json",
+      "artifact": {
+        "bytes": 800,
+        "path": "models/phase05/length.joblib",
+        "sha256": "1adef71e9757035fc54b4549e8b09d77efaec0de23c78d6243d991985198029b"
+      },
+      "features": "original_length_only",
+      "ordered_probability_labels": [
+        "non_ARG",
+        "ARG"
+      ]
+    },
+    "05/logistic": {
+      "archived_model_record": "docs/evidence/phase05/logistic-results.json",
+      "artifact": {
+        "bytes": 62295,
+        "path": "models/phase05/logistic.joblib",
+        "sha256": "6525027ea2f3ff44c5b88af15813600ddbac95a27370a53160ce2aa7ec247987"
+      },
+      "features": "sparse_3mer",
+      "ordered_probability_labels": [
+        "non_ARG",
+        "ARG"
+      ]
+    },
+    "05/xgboost": {
+      "archived_model_record": "docs/evidence/phase05/xgboost-results.json",
+      "artifact": {
+        "bytes": 116832,
+        "path": "models/phase05/xgboost.joblib",
+        "sha256": "7a338d9de47a2162ee516537dad2044d3fb6aa885373656362f29cfbf760134b"
+      },
+      "features": "sparse_3mer",
+      "ordered_probability_labels": [
+        "non_ARG",
+        "ARG"
+      ]
+    },
+    "06/dummy": {
+      "archived_model_record": "docs/evidence/phase06/dummy-results.json",
+      "artifact": {
+        "bytes": 569,
+        "path": "models/phase06/dummy.joblib",
+        "sha256": "d70c3e14142087a754c27a29527c37d6e3ffd0b915f8afced2f4d4fabf92fed5"
+      },
+      "features": "phase04_csr",
+      "ordered_probability_labels": [
+        "LSAP-like",
+        "aminoglycoside",
+        "bacitracin",
+        "beta_lactam",
+        "fosfomycin",
+        "glycopeptide",
+        "multidrug",
+        "non_ARG",
+        "others",
+        "peptide",
+        "phenicol",
+        "quinolone",
+        "rifamycin",
+        "sulfonamide",
+        "tetracycline"
+      ]
+    },
+    "06/forest": {
+      "archived_model_record": "docs/evidence/phase06/forest-results.json",
+      "artifact": {
+        "bytes": 4427178,
+        "path": "models/phase06/forest.joblib",
+        "sha256": "90df432d1f52ff6c8ede6d27c73e1bcc4552403f6c32c8dc1ce3e1a17c7454ab"
+      },
+      "features": "phase04_csr",
+      "ordered_probability_labels": [
+        "LSAP-like",
+        "aminoglycoside",
+        "bacitracin",
+        "beta_lactam",
+        "fosfomycin",
+        "glycopeptide",
+        "multidrug",
+        "non_ARG",
+        "others",
+        "peptide",
+        "phenicol",
+        "quinolone",
+        "rifamycin",
+        "sulfonamide",
+        "tetracycline"
+      ]
+    },
+    "06/logistic": {
+      "archived_model_record": "docs/evidence/phase06/logistic-results.json",
+      "artifact": {
+        "bytes": 923204,
+        "path": "models/phase06/logistic.joblib",
+        "sha256": "500815b4dc7be1babd7f04e7a76dd134e92d82650c7460ce9c229f8855986c08"
+      },
+      "features": "phase04_csr",
+      "ordered_probability_labels": [
+        "LSAP-like",
+        "aminoglycoside",
+        "bacitracin",
+        "beta_lactam",
+        "fosfomycin",
+        "glycopeptide",
+        "multidrug",
+        "non_ARG",
+        "others",
+        "peptide",
+        "phenicol",
+        "quinolone",
+        "rifamycin",
+        "sulfonamide",
+        "tetracycline"
+      ]
+    },
+    "06/xgboost": {
+      "archived_model_record": "docs/evidence/phase06/xgboost-results.json",
+      "artifact": {
+        "bytes": 1121601,
+        "path": "models/phase06/xgboost.joblib",
+        "sha256": "499aeb52ac98b96f9eea1afe6484a543e88c7b8df425f3768327409998a6875b"
+      },
+      "features": "phase04_csr",
+      "ordered_probability_labels": [
+        "LSAP-like",
+        "aminoglycoside",
+        "bacitracin",
+        "beta_lactam",
+        "fosfomycin",
+        "glycopeptide",
+        "multidrug",
+        "non_ARG",
+        "others",
+        "peptide",
+        "phenicol",
+        "quinolone",
+        "rifamycin",
+        "sulfonamide",
+        "tetracycline"
+      ]
+    },
+    "07b/dedup": {
+      "archived_model_record": "docs/evidence/phase07b/dedup-fit.json",
+      "artifact": {
+        "bytes": 1115832,
+        "path": "models/phase07b/dedup.joblib",
+        "sha256": "eadd999d0dd991b18ca7334edaa0a627608072ca7a957003aabdfd9ed9303c3e"
+      },
+      "features": "phase04_csr",
+      "ordered_probability_labels": [
+        "LSAP-like",
+        "aminoglycoside",
+        "bacitracin",
+        "beta_lactam",
+        "fosfomycin",
+        "glycopeptide",
+        "multidrug",
+        "non_ARG",
+        "others",
+        "peptide",
+        "phenicol",
+        "quinolone",
+        "rifamycin",
+        "sulfonamide",
+        "tetracycline"
+      ]
+    },
+    "07b/subtype": {
+      "archived_model_record": "docs/evidence/phase07b/subtype-fit.json",
+      "artifact": {
+        "bytes": 776263,
+        "path": "models/phase07b/subtype.joblib",
+        "sha256": "e49f5dc5660f5447a334c774f462d02851a075d1121bf581035653c7cd6054ed"
+      },
+      "features": "phase04_csr",
+      "ordered_probability_labels": [
+        "LSAP-like",
+        "aminoglycoside",
+        "bacitracin",
+        "beta_lactam",
+        "fosfomycin",
+        "glycopeptide",
+        "multidrug",
+        "others",
+        "peptide",
+        "phenicol",
+        "quinolone",
+        "rifamycin",
+        "sulfonamide",
+        "tetracycline"
+      ]
+    },
+    "07b/weighted": {
+      "archived_model_record": "docs/evidence/phase07b/weighted-fit.json",
+      "artifact": {
+        "bytes": 1049521,
+        "path": "models/phase07b/weighted.joblib",
+        "sha256": "e74b5a3d76e9ab741c72c58b5ffa9018c5f3d18e1d69106b95cf0c8bdf2fe19a"
+      },
+      "features": "phase04_csr",
+      "ordered_probability_labels": [
+        "LSAP-like",
+        "aminoglycoside",
+        "bacitracin",
+        "beta_lactam",
+        "fosfomycin",
+        "glycopeptide",
+        "multidrug",
+        "non_ARG",
+        "others",
+        "peptide",
+        "phenicol",
+        "quinolone",
+        "rifamycin",
+        "sulfonamide",
+        "tetracycline"
+      ]
+    }
+  },
+  "package_versions": {
+    "biopython": "1.85",
+    "joblib": "1.5.1",
+    "matplotlib": "3.10.3",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "pytest": "8.3.5",
+    "python": "3.12.3",
+    "scikit-learn": "1.6.1",
+    "scipy": "1.15.3",
+    "threadpoolctl": "3.8.0",
+    "xgboost-cpu": "3.0.2"
+  },
+  "preparation_runner": {
+    "bytes": 4315,
+    "path": "src/phase07c_runner.py",
+    "sha256": "4ea9459ceb498fbbc952ee6c6eddd1c4dac936f06976ccd1970a75bb0b20f61e"
+  },
+  "schema": "amr-fold-phase07c-v1",
+  "state": "locked_for_review_test_access_requires_explicit_approval"
+}
